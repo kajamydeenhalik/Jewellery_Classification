@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css?family=Saira+Semi+Condensed&display=swap" rel="stylesheet">
+</head>
+<body>
+<form action="http://localhost:3000/home" method="post">
+    <div class="bgimage">
+     <div class="college">
+        <h1>Anna University Regional Campus Tirunelveli</h1>
+        <h3>Presents</h3>
+        <h1>AurumAI</h1>
+        <input type="submit" value="Get Trial" class="btn">
+      </div>
+    </div>
+</form>
+
+       
+   
+
+<script>
+let btn = document.querySelector(".btn");
+btn.addEventListener('click', function () {
+  btn.style.border = "2px solid white";
+  btn.style.color = "white";
+  btn.style.backgroundColor = "transparent"; // optional for visual feedback
+  btn.style.cursor = "pointer"; // optional
+  
+});
+
+</script>
+   
+</body>
+</html>

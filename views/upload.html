@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>image-upload</title>
+    <link rel="stylesheet" href="/css/upload.css">
+    <link href="https://fonts.googleapis.com/css?family=Saira+Semi+Condensed&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" href="/images/home.png" type="image/png">
+
+
+</head>
+<body>
+    <img src="../images/logo.jpg" alt="" class="logo">
+
+
+
+    <div class="container">
+     <div class="left"></div>
+     <!-- <img src="/images/logo.jpg" alt="Logo" title="Aarum AI"> -->
+     <!-- SVG Curve -->
+     <svg class="curve" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path d="M25,0 10,90 18,100 L100,100 L100,0 Z" fill="#0296a1"/>
+     </svg>
+
+        <div class="right"></div>
+<div class="drop-zone" id="dropZone">
+  <i class="fas fa-box-open"></i>
+  <p id="message" class="status-text">Drag & Drop or Click to Upload</p>
+  <input type="file" id="fileInput" name="image" accept="image/*" style="display: none;">
+</div>
+<input type="submit" value="Ornament detection" class="post-btn">
+
+<script>
+const fileInput = document.getElementById('fileInput'); // ✅ Correct
+const detectBtn = document.querySelector('.post-btn');
+const message = document.getElementById('message');
+
+let selectedFile = null;
+
+document.getElementById('dropZone').addEventListener('click', () => {
+  fileInput.click();
+});
+
+
+fileInput.addEventListener('change', () => {
+  const file = fileInput.files[0];
+  if (file && file.type.startsWith('image/')) {
+    selectedFile = file;
+    message.textContent = "1 image loaded";
+    detectBtn.style.opacity = '1';
+    detectBtn.style.pointerEvents = 'auto';
+  } else {
+    selectedFile = null;
+    message.textContent = "Invalid file type";
+    detectBtn.style.opacity = '0.4';
+    detectBtn.style.pointerEvents = 'none';
+  }
+});
+
+detectBtn.addEventListener('click', (e) => {
+  e.preventDefault();
+  if (!selectedFile) {
+    message.textContent = "Please select a valid image first";
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append('image', selectedFile);
+
+  fetch('/topython', {
+  method: 'POST',
+  body: formData
+})
+.then(res => res.json())
+.then(data => {
+  window.location.href = `/result?image=${encodeURIComponent(data.image)}`;
+})
+.catch(err => {
+  message.textContent = "❌ Detection failed.";
+});
+
+});
+
+</script>
+
+</body>
+</html>

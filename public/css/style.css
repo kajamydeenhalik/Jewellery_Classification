@@ -1,0 +1,49 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    /* overflow-x: hidden; */
+    /* font-family: 'Quicksand', sans-serif; */
+     font-family: 'Saira Semi Condensed', sans-serif;
+   
+}
+
+
+
+.bgimage {
+    background-image: url('/images/background_image.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover; /* better than contain */
+    height: 100vh; 
+    width: 100%;
+    position: relative; /* <--- Required for z-index */
+    z-index: 0;
+}
+
+.college {
+    position: absolute; /* or relative, depending on layout */
+    top: 30%;
+    left: 10%;
+    z-index: 1;
+    color: white; /* make sure text is visible on image */
+    font-family: sans-serif;
+    font-size: 1.5rem;
+}
+
+.btn{
+    padding: 10px 40px;
+    background-color: aliceblue;
+    color: black;
+    border-radius: 3px;
+    position: relative;
+    left:300px;
+    top:50px;
+    transition: all 0.3s ease;
+}
+.btn:hover{
+    background-color: black;
+    color:aliceblue;
+    
+}
+

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Detection Result</title>
+  <link rel="stylesheet" href="/css/result.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css?family=Saira+Semi+Condensed&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <link rel="icon" href="/images/upload.png" type="image/png">
+</head>
+<body>
+  
+  <div class="result-div">
+    <h1>Ornament Detection Result</h1>
+    <img id="resultImg" src="" alt="Result">
+    <br><br>
+    <a href="/upload"><i class="fas fa-upload"></i> Upload another image</a>
+  </div>
+    <div class="container">
+        <div class="left"></div>
+
+    <!-- SVG Curve -->
+    <svg class="curve" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path d="M0,0 25,50 50,100 L100,100 L100,0 Z" fill="#0296a1"/>
+    </svg>
+
+    <div class="right"></div>
+    </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const imagePath = params.get('image');
+    if (imagePath) {
+      document.getElementById('resultImg').src = imagePath;
+    }
+  </script>
+</body>
+</html>
