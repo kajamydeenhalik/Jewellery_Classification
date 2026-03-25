@@ -1,13 +1,28 @@
 import sys
-from ultralytics import YOLO
+import json
 import cv2
+import io
+import contextlib
+from ultralytics import YOLO
 
-input_path = sys.argv[1]       # path to input image
-output_path = sys.argv[2]      # path to save result image
+input_path = sys.argv[1]
+output_path = sys.argv[2]
 
-model = YOLO("best.pt")        # load your trained model
+model = YOLO("best.pt")
 
-results = model(input_path, conf=0.2)    # run detection
-annotated_img = results[0].plot()   # draw bounding boxes
+buffer = io.StringIO()
+with contextlib.redirect_stdout(buffer):
+    results = model(input_path, conf=0.2)
 
-cv2.imwrite(output_path, annotated_img)   # save output image
+annotated_img = results[0].plot()
+cv2.imwrite(output_path, annotated_img)
+
+boxes = []
+for box in results[0].boxes:
+    boxes.append({
+        "class": model.names[int(box.cls[0])],
+        "confidence": float(box.conf[0]),
+        "bbox": [float(x) for x in box.xyxy[0].tolist()]
+    })
+
+print(json.dumps(boxes))  # ✅ clean JSON only

@@ -42,14 +42,31 @@ router.post('/topython', upload.single('image'), async (req, res) => {
     const safeOutputPath = outputPath.replace(/\\/g, '/');
 
     // 🔁 Run detection using Python
-    exec(`python model.py "${safeInputPath}" "${safeOutputPath}"`, (error, stdout, stderr) => {
-      if (error) {
-        console.error('Detection Error:', stderr);
-        return res.status(500).json({ error: 'Detection failed' });
-      }
+exec(`python model.py "${safeInputPath}" "${safeOutputPath}"`, (error, stdout, stderr) => {
+  if (error) {
+    console.error('Detection Error:', stderr);
+    return res.status(500).json({ error: 'Detection failed' });
+  }
 
-      res.json({ image: `/results/${outputFileName}` });
+
+
+  try {
+    const boxes = JSON.parse(stdout.trim());
+    return res.json({
+      image: `/results/${outputFileName}`,
+      boxes: boxes
     });
+  } catch (e) {
+    console.error("JSON Parse Error:", e);
+    console.error("Python Output:", stdout);
+    return res.status(500).json({
+      image: `/results/${outputFileName}`,
+      boxes: [],
+      error: 'Invalid JSON output'
+    });
+  }
+});
+
   } catch (err) {
     console.error('Upload Error:', err);
     res.status(500).json({ error: 'Server error' });

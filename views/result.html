@@ -33,6 +33,12 @@
     if (imagePath) {
       document.getElementById('resultImg').src = imagePath;
     }
+  fetch('/topython', { method: 'POST', body: formData })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById('resultImg').src = data.image;
+    console.log('Bounding Boxes:', data.boxes);
+  });
   </script>
 </body>
 </html>

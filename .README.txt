@@ -1,0 +1,54 @@
+ Gold Jewellery Classification
+
+ 🚀 Project Overview
+This project classifies and counts gold jewellery from images using **YOLOv8** for detection and a **Node.js backend** for handling image uploads.  
+The application can be used in retail or manufacturing to automate jewellery inventory and detection.
+
+---
+
+ 🛠️ Tech Stack
+- Frontend: HTML, CSS, JavaScript  
+- Backend: Node.js, Express.js  
+- AI Model: Python, YOLOv8 (Ultralytics)  
+
+
+---
+
+
+---
+
+ ⚡ Features
+- Upload an image of gold jewellery  
+- Detect and classify jewellery pieces using YOLOv8  
+- Count the total pieces in the image  
+- Simple web interface for easy usage
+
+---
+
+ 📥 Installation & Setup
+
+ 1️⃣ Clone the repository
+bash
+git clone git@github.com:kajamydeenhalik/jewellery_classification.git
+cd jewellery_classification
+
+🔮 Future Improvements
+
+Add database integration to store results
+
+Improve detection accuracy using more training data
+
+Add real-time video detection
+
+Deploy the project online for remote access
+
+📄 License
+
+This project is licensed under the MIT License.
+
+📫 Contact
+
+GitHub: kajamydeenhalik
+
+Email: kajamydeenhalik@gmail.com
+
